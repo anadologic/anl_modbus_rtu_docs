@@ -1,17 +1,17 @@
 # Modbus RTU timing and routed checks
 
-Vivado 2023.2 implemented both Nexys A7-100T designs on 31 December 2026 with a **10.000 ns system clock**. Both met timing at 100 MHz. These figures apply to the complete reference designs with default table sizes. Maximum frequency has not been characterized. Placement of the processor design varies between builds. An earlier build of the same sources had a setup slack of +0.467 ns. See the [reproduction record](reproduction.md).
+Vivado 2023.2 implemented both Nexys A7-100T designs on 31 December 2026 with a **10.000 ns system clock**. Both met timing at 100 MHz. These figures belong to the v1.0.1 images used on the [board](validation.md) and apply to the complete reference designs with default table sizes. Maximum frequency has not been characterized. Placement varies between versions and builds, so compare the slack with the constraint and not between versions. See the [reproduction record](reproduction.md).
 
 | Post-route metric | Native | MicroBlaze AXI4-Lite |
 | --- | ---: | ---: |
-| Worst setup / maximum-delay slack | +0.413 ns | +0.793 ns |
-| Worst hold slack | +0.108 ns | +0.030 ns |
+| Worst setup / maximum-delay slack | +0.697 ns | +1.331 ns |
+| Worst hold slack | +0.060 ns | +0.031 ns |
 | Worst pulse-width slack | +4.500 ns | +3.750 ns |
 | Total negative setup / hold slack | 0 / 0 ns | 0 / 0 ns |
 | Unconstrained internal endpoints | 0 | 0 |
-| Routed / routable nets | 2,391 / 2,391 | 8,169 / 8,169 |
+| Routed / routable nets | 2,429 / 2,429 | 8,225 / 8,225 |
 | Nets with routing errors | 0 | 0 |
-| RX synchronizer interstage setup slack | +9.272 ns | +9.272 ns |
+| RX synchronizer interstage setup slack | +9.241 ns | +9.272 ns |
 
 ## JD timing
 
@@ -19,9 +19,9 @@ The constraints cut asynchronous pad input paths for reset, the four switches an
 
 | Pad | Function | Native slack | AXI slack |
 | --- | --- | ---: | ---: |
-| H4 | JD1 receiver enable | +0.574 ns | +2.834 ns |
-| H1 | JD2 transmit | +0.521 ns | +2.598 ns |
-| G3 | JD4 driver enable | +0.413 ns | +2.957 ns |
+| H4 | JD1 receiver enable | +1.434 ns | +2.484 ns |
+| H1 | JD2 transmit | +0.697 ns | +3.034 ns |
+| G3 | JD4 driver enable | +1.272 ns | +2.463 ns |
 
 The routed check passed on both checkpoints. JD3 (G1) reaches exactly one first-stage register, `rx_pipe_reg[1]`, with ASYNC_REG set. Both direction pins come from the same registered control and TX comes from the serial output register. These pad checks cover FPGA delays only. The [board tests](validation.md) cover the transceiver and cable functionally, without timing measurements.
 

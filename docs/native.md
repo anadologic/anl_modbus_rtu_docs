@@ -35,6 +35,8 @@ Hold settings constant while enabled. To change a running configuration, stop ho
 
 The receiver checks the start at the half-bit point and samples each bit once. It includes the remaining half of the last stop bit in the gap timer. At the rounded 19,200 divider and slower, a gap **greater than** 1.5 characters and **less than** 3.5 invalidates a frame. At 3.5 or more, a new frame can begin. A character is 11 bits, or 10 in 8N1 compatibility mode. Faster configurations use 750 µs and 1,750 µs. These thresholds follow the [Modbus serial line guide, section 2.5.1](https://www.modbus.org/file/secure/modbusoverserial.pdf). Use even parity or two stop bits with no parity for interoperable 11-bit framing.
 
+The gap timer counts only idle time on the line. After a low stop bit or a break it starts on the first high clock. After a false start, a low pulse shorter than half a bit, it starts at the end of the pulse. A longer pulse is received as a character, so the gap starts after its stop bit. In every case the next request is accepted after a complete 3.5-character gap and the damaged one is discarded.
+
 The transmitter raises DE after accepting the complete frame. TX remains idle for at least one bit time before the first start bit. DE stays asserted through the entire last stop bit and drops one clock after the serial engine completes. The receiver ignores TX loopback while driving. The design assumes a single initiating host and provides no bus arbitration.
 
 ## Tables and function codes

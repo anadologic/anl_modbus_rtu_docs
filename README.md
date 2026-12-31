@@ -2,11 +2,13 @@
 
 **Modbus RTU server for VHDL designs and AXI4-Lite systems on RS-485**
 
-`anl_modbus_rtu` · v1.0.0 · 31 December 2026
+`anl_modbus_rtu` · v1.0.1 · 31 December 2026
 
 [**Open the datasheet (PDF)**](docs/anl_modbus_rtu_datasheet.pdf) · [Native interface](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [License](LICENSE) · [Release notes](CHANGELOG.md)
 
 Add a Modbus server (slave) to an FPGA without protocol software. The core receives requests, checks timing, parity and CRC, updates its tables, controls the RS-485 driver and sends the reply. Connect the tables directly to logic or use them from a processor. The package includes synthesizable VHDL-93 source, a Vivado IP Catalog package, self-checking tests for Vivado XSim and QuestaSim, a C driver and two Nexys A7-100T designs.
+
+Version 1.0.1 fixes [requests lost after a line fault](CHANGELOG.md#fixed). Designs that use 1.0.0 should be updated. Ports, registers and the C API are unchanged.
 
 ![A serial engine and an RTU engine connect the RS-485 transceiver to four data tables.](docs/images/architecture.svg)
 
@@ -39,17 +41,17 @@ The reset setting is unit 1 at 19,200 baud 8E1. The core also supports 8O1, 8N2 
 | 115,200 8E1 | 1,084 passed | 1,084 passed |
 | 115,200 8N1 | 58 passed | 58 passed |
 
-Every run covered all eight functions, exceptions 01, 02 and 03, broadcast, a foreign unit, a bad CRC, wrong character framing and an incomplete frame. The counters inside the FPGA matched the traffic. The tests used one short two-node bus. They do not measure signal quality and are not a Modbus conformance certificate.
+Every run covered all eight functions, exceptions 01, 02 and 03, broadcast, a foreign unit, a bad CRC, wrong character framing and an incomplete frame. The counters inside the FPGA matched the traffic. Ten more runs then damaged the line 200 times on purpose. After every fault the next write was answered and took effect once. The tests used one short two-node bus. They do not measure signal quality and are not a Modbus conformance certificate.
 
 ## Inspect the evidence
 
 | Report | What to look for |
 | --- | --- |
-| [Verification](reports/verification.md) | Six benches pass in QuestaSim and Vivado XSim. 92.29% merged RTL coverage by file, exact gap limits and twelve rejected fault injections. |
-| [Utilization](reports/utilization.md) | 1,394 LUTs for the native server and 2,332 LUTs with AXI4-Lite. No block RAM or DSPs. |
+| [Verification](reports/verification.md) | Seven benches pass in QuestaSim and Vivado XSim. 92.57% merged RTL coverage by file, exact gap limits, recovery after line faults and 18 rejected fault injections. |
+| [Utilization](reports/utilization.md) | 1,422 LUTs for the native server and 2,377 LUTs with AXI4-Lite. No block RAM or DSPs. |
 | [Post-route timing](reports/timing.md) | Both designs met 100 MHz. Check pad delays, crossings and reviewed warnings. |
-| [Hardware validation](reports/validation.md) | Bench photographs, wiring, case list, image hashes and [every transaction in CSV](reports/nexys_a7_20261231.csv). |
-| [Reproduction](reports/reproduction.md) | Clean rebuild, input fingerprints and the IP Catalog checks across nine AMD families. |
+| [Hardware validation](reports/validation.md) | Bench photographs, wiring, case list, image hashes and [every transaction in CSV](reports/nexys_a7_v1.0.1.csv). |
+| [Reproduction](reports/reproduction.md) | Rebuilds in folders with and without spaces, input fingerprints and the IP Catalog checks across nine AMD families. |
 
 ## Commercial package
 
