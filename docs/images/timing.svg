@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="300" viewBox="0 0 515 150" role="img"><title>The server waits 3.5 characters after the request, raises driver enable, holds the line idle for one bit, sends the reply and drops driver enable after the last stop bit.</title>
+<rect x="0" y="0" width="515" height="150" rx="0" fill="#F1F6F7" stroke="none" stroke-width=".65"/>
+<rect x="163" y="14" width="81" height="103" rx="0" fill="#DDF4F2" stroke="none" stroke-width=".65"/>
+<rect x="244" y="14" width="27" height="103" rx="0" fill="#C5E7E4" stroke="none" stroke-width=".65"/>
+<path d="M163,14 L163,122" stroke="#CDDDE0" stroke-width="0.7"/>
+<path d="M244,14 L244,122" stroke="#CDDDE0" stroke-width="0.7"/>
+<path d="M271,14 L271,122" stroke="#CDDDE0" stroke-width="0.7"/>
+<path d="M440,14 L440,122" stroke="#CDDDE0" stroke-width="0.7"/>
+<text x="10" y="43" font-size="9" fill="#162E3B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">rx_i</text>
+<text x="10" y="75" font-size="9" fill="#162E3B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">de_o</text>
+<text x="10" y="107" font-size="9" fill="#162E3B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">tx_o</text>
+<rect x="48.6" y="28" width="27.55" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="62.375" y="41" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Unit</text>
+<rect x="77.35" y="28" width="27.55" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="91.125" y="41" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">FC</text>
+<rect x="106.1" y="28" width="27.55" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="119.875" y="41" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Data</text>
+<rect x="134.85" y="28" width="27.55" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="148.625" y="41" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">CRC</text>
+<path d="M163,28 L505,28" stroke="#123641" stroke-width="1.5"/>
+<path d="M38,28 L48,28" stroke="#123641" stroke-width="1.5"/>
+<path d="M38,79 L244,79" stroke="#123641" stroke-width="1.5"/>
+<path d="M244,79 L244,62" stroke="#123641" stroke-width="1.5"/>
+<path d="M244,62 L440,62" stroke="#123641" stroke-width="1.5"/>
+<path d="M440,62 L440,79" stroke="#123641" stroke-width="1.5"/>
+<path d="M440,79 L505,79" stroke="#123641" stroke-width="1.5"/>
+<path d="M38,92 L271,92" stroke="#123641" stroke-width="1.5"/>
+<rect x="271.6" y="92" width="41.05" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="292.125" y="105" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Unit</text>
+<rect x="313.85" y="92" width="41.05" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="334.375" y="105" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">FC</text>
+<rect x="356.1" y="92" width="41.05" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="376.625" y="105" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Data</text>
+<rect x="398.35" y="92" width="41.05" height="20" rx="2" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="418.875" y="105" font-size="7.6" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">CRC</text>
+<path d="M440,92 L505,92" stroke="#123641" stroke-width="1.5"/>
+<text x="203" y="137" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">t3.5 silence</text>
+<text x="257" y="137" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">1 bit</text>
+<text x="355" y="137" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Reply</text>
+<text x="105" y="137" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Request</text>
+<text x="473" y="137" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Listen</text>
+</svg>
